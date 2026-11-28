@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0B0F19">
+  <meta name="author" content="Phạm Gia Khiêm">
+  <meta name="description" content="Phạm Gia Khiêm — Computer Engineering student at HCMUT, VNU-HCM. STM32 firmware, ESP32 IoT, Verilog FPGA design, and software systems.">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Phạm Gia Khiêm | Embedded Systems, IoT & FPGA">
+  <meta property="og:description" content="Engineering across the hardware–software boundary. Explore firmware, connected devices, and FPGA projects.">
+  <meta name="twitter:card" content="summary">
+  <title>Phạm Gia Khiêm | Embedded Systems, IoT & FPGA</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B0F19'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='monospace' font-size='30' fill='%236ee7b7'%3EGK%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    (() => {
+      try {
+        document.documentElement.classList.toggle('dark', localStorage.getItem('gk-theme') !== 'light');
+        document.documentElement.lang = localStorage.getItem('gk-language') === 'vi' ? 'vi' : 'en';
+      } catch (_) {}
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace']
+            }
+          }
+        }
+      };
+    }
+  </script>
+  <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Phạm Gia Khiêm",
+    "alternateName": "stan0904",
+    "description": "Computer Engineering student focused on embedded firmware, IoT systems, and FPGA design.",
+    "email": "mailto:phamgiakhiem94@gmail.com",
+    "sameAs": [
+      "https://github.com/stan0904",
+      "https://www.linkedin.com/in/gia-khiem-pham/"
+    ],
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "Ho Chi Minh City University of Technology, VNU-HCM"
+    },
+    "homeLocation": {
+      "@type": "Place",
+      "name": "Ho Chi Minh City, Vietnam"
+    },
+    "knowsLanguage": ["English", "Vietnamese"],
+    "knowsAbout": ["C", "C++", "STM32", "ESP32", "Verilog", "FPGA", "Embedded Systems", "IoT", "Python"]
+  }
+  </script>
+  <style>
+    :root {
+      --bg:#f6f8fb; --surface:#fff; --raised:#eaf0f6;
+      --text:#152238; --muted:#526179; --line:#d6dfeb;
+      --accent:#047857; --cyan:#0e7490; --tint:rgba(4,120,87,.065);
+      --glass:rgba(255,255,255,.86); --shadow:0 18px 55px rgba(15,23,42,.075);
+    }
+    .dark {
+      --bg:#0B0F19; --surface:#111824; --raised:#192333;
+      --text:#edf3fc; --muted:#a7b4c8; --line:#293549;
+      --accent:#6ee7b7; --cyan:#67e8f9; --tint:rgba(110,231,183,.065);
+      --glass:rgba(14,20,33,.86); --shadow:0 18px 55px rgba(0,0,0,.2);
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:112px; }
+    body {
+      margin:0; font-family:Inter,sans-serif; color:var(--text); background:var(--bg);
+      -webkit-font-smoothing:antialiased; transition:background-color .25s,color .25s;
+    }
+    body::before {
+      content:""; position:absolute; inset:0 0 auto; height:950px; z-index:-1;
+      pointer-events:none;
+      background:radial-gradient(ellipse at 80% 20%,rgba(16,185,129,.09),transparent 56%);
+    }
+    a { color:inherit; text-decoration:none; }
+    button { font:inherit; cursor:pointer; }
+    button,a { -webkit-tap-highlight-color:transparent; }
+    :focus-visible { outline:3px solid var(--cyan); outline-offset:5px; }
+    ::selection { color:white; background:#047857; }
+    [hidden] { display:none !important; }
+    .wrap { width:min(1160px,calc(100% - 40px)); margin-inline:auto; }
+    .section { padding-block:70px; }
+    .muted { color:var(--muted); }
+    .accent { color:var(--accent); }
+    .cyan { color:var(--cyan); }
+    .mono { font-family:"JetBrains Mono",monospace; }
+    .eyebrow { font:500 10px/1.8 "JetBrains Mono",monospace; text-transform:uppercase; letter-spacing:.15em; color:var(--accent); }
+    .heading { font-size:clamp(29px,4vw,42px); font-weight:700; line-height:1.2; letter-spacing:-.045em; }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:22px; }
+    .lift { transition:transform .22s,border-color .22s,box-shadow .22s; }
+    .lift:hover { transform:translateY(-4px); border-color:var(--accent); box-shadow:var(--shadow); }
+    .btn {
+      display:inline-flex; justify-content:center; align-items:center; gap:9px;
+      min-height:46px; padding:11px 16px; border:1px solid var(--line); border-radius:11px;
+      color:var(--text); background:var(--surface); font-size:12px; font-weight:600;
+      transition:transform .15s,background .2s,border-color .2s;
+    }
+    .btn:hover { background:var(--raised); border-color:var(--muted); }
+    .btn:active { transform:scale(.97); }
+    .primary { color:var(--bg); background:var(--accent); border-color:var(--accent); }
+    .primary:hover { background:var(--accent); border-color:var(--accent); filter:brightness(.95); }
+    .icon-btn { width:44px; min-height:44px; padding:10px; flex-shrink:0; }
+    .icon { width:17px; height:17px; flex-shrink:0; }
+    .glass { background:var(--glass); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); }
+    .rule { border-color:var(--line); }
+    .nav-link { color:var(--muted); font-size:12px; padding-block:12px; }
+    .nav-link:hover,.nav-link[aria-current="location"] { color:var(--accent); }
+    .lang-switch { display:flex; border:1px solid var(--line); border-radius:10px; padding:3px; gap:2px; }
+    .lang-switch button { min-width:36px; min-height:36px; padding:5px; background:transparent; border:0; color:var(--muted); border-radius:7px; font:500 11px "JetBrains Mono",monospace; }
+    .lang-switch button[aria-pressed="true"] { color:var(--accent); background:var(--tint); }
+    .tag { display:inline-flex; padding:5px 8px; border:1px solid var(--line); border-radius:6px; color:var(--muted); font:10px/1.5 "JetBrains Mono",monospace; }
+    .badge { display:inline-flex; padding:5px 8px; border:1px solid var(--line); border-radius:6px; color:var(--accent); background:var(--tint); font:500 10px/1.5 "JetBrains Mono",monospace; }
+    .dot { width:6px; height:6px; display:inline-block; background:var(--accent); border-radius:50%; flex-shrink:0; }
+    .board { background-image:radial-gradient(var(--line) 1px,transparent 1px); background-size:20px 20px; }
+    .signal { height:1px; margin-block:22px; position:relative; background:var(--line); }
+    .signal::before,.signal::after { content:""; position:absolute; top:-2px; width:5px; height:5px; border:1px solid var(--accent); background:var(--surface); border-radius:50%; }
+    .signal::before { left:0; } .signal::after { right:0; }
+    .project { display:flex; flex-direction:column; padding:28px; min-width:0; }
+    .project p.description { color:var(--muted); font-size:13px; line-height:1.9; margin-top:15px; }
+    .project-link { display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:600; }
+    .project-link:hover { color:var(--accent); }
+    .filter { min-height:44px; padding:10px 14px; border:1px solid transparent; border-radius:9px; color:var(--muted); background:transparent; font-size:12px; font-weight:600; }
+    .filter[aria-pressed="true"] { color:var(--accent); background:var(--surface); border-color:var(--line); }
+    .filter:hover { color:var(--text); }
+    .project-enter { animation:projectIn .3s both; }
+    @keyframes projectIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+    .reveal { transition:opacity .5s ease,transform .5s ease; }
+    .reveal.pending { opacity:0; transform:translateY(16px); }
+    .timeline { position:relative; padding:0 0 30px 28px; border-left:1px solid var(--line); }
+    .timeline::before { content:""; position:absolute; top:6px; left:-5px; width:9px; height:9px; background:var(--accent); border-radius:50%; border:2px solid var(--bg); }
+    .timeline:last-child { padding-bottom:0; border-left-color:transparent; }
+    .toast { position:fixed; bottom:24px; left:50%; transform:translate(-50%,15px); z-index:100; opacity:0; pointer-events:none; max-width:calc(100% - 28px); width:max-content; padding:14px 20px; color:var(--bg); background:var(--text); border-radius:12px; text-align:center; font-size:12px; transition:opacity .2s,transform .2s; }
+    .toast.visible { opacity:1; transform:translate(-50%,0); }
+    dialog { padding:0; width:min(800px,calc(100% - 24px)); max-height:90dvh; overflow:auto; background:var(--surface); color:var(--text); border:1px solid var(--line); border-radius:18px; }
+    dialog::backdrop { background:rgba(0,0,0,.7); backdrop-filter:blur(6px); }
+    .resume-content { padding:32px; font-size:13px; line-height:1.8; }
+    .resume-content h3 { font-size:15px; font-weight:700; margin:23px 0 8px; border-bottom:1px solid var(--line); padding-bottom:5px; }
+    .resume-content p + p { margin-top:10px; }
+    .skip { position:fixed; top:12px; left:12px; z-index:200; transform:translateY(-150%); }
+    .skip:focus { transform:translateY(0); }
+    @media(max-width:480px) {
+      .wrap { width:calc(100% - 24px); }
+      .project { padding:22px; }
+      .nav-actions { gap:5px !important; }
+      .lang-switch button { min-width:30px; }
+    }
+    @media(min-width:768px) { .section { padding-block:82px; } }
+    @media(prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      *,*::before,*::after { animation:none !important; transition:none !important; }
+      .reveal.pending { opacity:1; transform:none; }
+    }
+    @media print {
+      html,body { background:white !important; color:#111 !important; overflow:visible !important; }
+      body > :not(#resume) { display:none !important; }
+      #resume { display:block !important; position:static !important; width:100%; max-width:none; max-height:none; overflow:visible; border:0; margin:0; background:white; color:#111; }
+      #resume::backdrop,.resume-toolbar { display:none !important; }
+      .resume-content { padding:0; font-size:10pt; line-height:1.45; }
+      .resume-content h3 { break-after:avoid; }
+      .resume-content .muted { color:#333; }
+      @page { margin:15mm; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip btn primary" data-i18n="skip">Skip to content</a>
+
+  <header class="sticky top-0 z-40 pt-3 md:pt-5">
+    <nav class="wrap glass border rule rounded-2xl px-3 md:px-5" data-i18n-aria="navigation" aria-label="Main navigation">
+      <div class="flex h-[68px] items-center justify-between gap-2">
+        <a href="#home" class="flex items-center gap-2 shrink-0" data-i18n-aria="homeLabel" aria-label="Gia Khiêm, home">
+          <span class="mono text-xl accent">gk<span class="muted">.</span></span>
+          <span class="hidden xl:inline text-xs font-semibold">Gia Khiêm</span>
+        </a>
+        <div class="hidden lg:flex items-center gap-5">
+          <a href="#overview" class="nav-link" data-i18n="overview">Overview</a>
+          <a href="#projects" class="nav-link" data-i18n="projects">Projects</a>
+          <a href="#skills" class="nav-link" data-i18n="skills">Skills</a>
+          <a href="#experience" class="nav-link" data-i18n="experience">Experience</a>
+          <a href="#contact" class="nav-link" data-i18n="contact">Contact</a>
+        </div>
+        <div class="nav-actions flex items-center gap-2">
+          <div class="lang-switch" role="group" data-i18n-aria="languageLabel" aria-label="Website language">
+            <button data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+            <button data-lang="vi" lang="vi" aria-label="Tiếng Việt" aria-pressed="false">VI</button>
+          </div>
+          <button id="theme-toggle" class="btn icon-btn" aria-label="Switch to light theme">
+            <i data-lucide="sun" class="icon hidden dark:block" aria-hidden="true"></i>
+            <i data-lucide="moon" class="icon dark:hidden" aria-hidden="true"></i>
+          </button>
+          <button data-open-resume class="btn primary">
+            <i data-lucide="file-text" class="icon hidden sm:block" aria-hidden="true"></i>
+            <span data-i18n="resume">Resume / CV</span>
+          </button>
+          <button id="menu-toggle" class="btn icon-btn lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation">
+            <i data-lucide="menu" class="icon" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+      <div id="mobile-menu" hidden class="grid grid-cols-2 gap-x-6 border-t rule py-3 lg:hidden">
+        <a href="#overview" class="nav-link" data-i18n="overview">Overview</a>
+        <a href="#projects" class="nav-link" data-i18n="projects">Projects</a>
+        <a href="#skills" class="nav-link" data-i18n="skills">Skills</a>
+        <a href="#experience" class="nav-link" data-i18n="experience">Experience</a>
+        <a href="#contact" class="nav-link" data-i18n="contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="home" class="wrap pt-14 md:pt-20 pb-10">
+      <div class="grid lg:grid-cols-[1.35fr_1fr] gap-10 lg:gap-16 items-center">
+        <div>
+          <div class="inline-flex items-center gap-2.5 rounded-full border rule px-3 py-2 mb-6 text-[11px] font-medium">
+            <span class="dot" aria-hidden="true"></span>
+            <span data-i18n="status">Seeking an Embedded Software Intern role</span>
+          </div>
+          <p class="mono muted text-[10px] tracking-[.16em] mb-4">STAN0904 / COMPUTER ENGINEERING</p>
+          <h1 class="text-[clamp(42px,6.2vw,72px)] font-bold leading-[1.1] tracking-[-.065em]">Phạm Gia Khiêm<span class="accent">.</span></h1>
+          <p class="text-[clamp(24px,3.7vw,43px)] font-semibold leading-[1.25] tracking-[-.045em] mt-4" data-i18n="heroTitle">Hardware roots. Systems mindset.</p>
+          <p class="mono accent text-[11px] sm:text-xs mt-5">Embedded Systems · IoT · FPGA · Software</p>
+          <p class="muted text-sm md:text-[15px] leading-7 mt-5 max-w-xl" data-i18n="heroDescription">I connect low-level logic with useful systems: Verilog cores, STM32 firmware, and ESP32 devices. Clear interfaces, responsive control, and testable behavior guide my work.</p>
+          <div class="flex flex-wrap gap-3 mt-7">
+            <a href="#projects" class="btn primary"><span data-i18n="explore">Explore projects</span><i data-lucide="arrow-down-right" class="icon" aria-hidden="true"></i></a>
+            <a href="https://github.com/stan0904" target="_blank" rel="noopener noreferrer" class="btn"><i data-lucide="github" class="icon" aria-hidden="true"></i>GitHub</a>
+            <button data-copy-email class="btn"><i data-lucide="copy" class="icon" aria-hidden="true"></i><span data-i18n="copyEmail">Copy email</span></button>
+          </div>
+          <p class="mono muted text-[10px] mt-5 flex items-center gap-2"><i data-lucide="map-pin" class="w-3.5 h-3.5" aria-hidden="true"></i><span data-i18n="location">Ho Chi Minh City, Vietnam</span></p>
+        </div>
+
+        <aside class="card board p-6 md:p-8">
+          <div class="flex justify-between items-center mb-7">
+            <p class="eyebrow" data-i18n="focusLabel">Engineering focus</p>
+            <i data-lucide="circuit-board" class="w-5 h-5 accent" aria-hidden="true"></i>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-[72px] h-[72px] border rule rounded-2xl flex items-center justify-center shrink-0" style="background:var(--bg)"><i data-lucide="cpu" class="w-9 h-9 accent" aria-hidden="true"></i></div>
+            <div><p class="mono text-base">Firmware ↔ Hardware</p><p class="muted text-xs leading-6 mt-2" data-i18n="focusDescription">From a clock edge to a connected device.</p></div>
+          </div>
+          <div class="signal" aria-hidden="true"></div>
+          <div class="space-y-4 text-[11px]">
+            <div class="flex justify-between gap-3"><span class="muted" data-i18n="microcontrollers">01 / Microcontrollers</span><span class="mono">STM32 · ESP32</span></div>
+            <div class="flex justify-between gap-3"><span class="muted" data-i18n="logic">02 / Programmable logic</span><span class="mono">Verilog · Arty Z7</span></div>
+            <div class="flex justify-between gap-3"><span class="muted" data-i18n="connected">03 / Connected systems</span><span class="mono">MQTT · WebSocket</span></div>
+          </div>
+          <div class="flex flex-wrap justify-between gap-3 border-t rule pt-5 mt-7">
+            <span class="mono muted text-[9px]" data-i18n="process">DESIGN → BUILD → VERIFY</span><span class="mono accent text-[9px]">HCMUT / VNU-HCM</span>
+          </div>
+        </aside>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-10 md:mt-12 py-6 border-y rule">
+        <div><p class="mono text-lg font-medium">C / C++</p><p class="muted text-xs leading-5 mt-2" data-i18n="metricCode">Firmware & systems foundation</p></div>
+        <div><p class="mono text-lg font-medium" data-i18n="metricCoresValue">5 GCD variants</p><p class="muted text-xs leading-5 mt-2" data-i18n="metricCores">Implemented in Verilog</p></div>
+        <div><p class="mono text-lg font-medium">1,048,576</p><p class="muted text-xs leading-5 mt-2" data-i18n="metricStates">States in a Petri net benchmark</p></div>
+        <div><p class="mono text-lg font-medium">NASA 2026</p><p class="muted text-xs leading-5 mt-2" data-i18n="metricNASA">Space Apps Challenge participant</p></div>
+      </div>
+    </section>
+
+    <section id="overview" class="wrap section">
+      <div class="reveal mb-8"><p class="eyebrow mb-3" data-i18n="overviewLabel">01 / Overview</p><h2 class="heading" data-i18n="overviewTitle">Curious at every layer.</h2></div>
+      <div class="grid md:grid-cols-6 gap-4">
+        <article class="card p-7 md:p-8 md:col-span-4 reveal">
+          <div class="flex justify-between gap-4"><p class="eyebrow" data-i18n="aboutLabel">Education & engineering mindset</p><i data-lucide="graduation-cap" class="w-6 h-6 muted shrink-0" aria-hidden="true"></i></div>
+          <h3 class="text-2xl font-semibold tracking-tight mt-6" data-i18n="aboutTitle">Understand the system. Then build it.</h3>
+          <p class="muted text-sm leading-7 mt-4" data-i18n="aboutDescription">I’m a Computer Engineering student at Ho Chi Minh City University of Technology, VNU-HCM. I enjoy tracing a system from physical inputs and timing constraints through firmware and application logic.</p>
+          <p class="muted text-sm leading-7 mt-3" data-i18n="aboutMethod">My projects combine board development with simulation, automated testbenches, and software reference models. I aim for interfaces that are easy to understand and results that can be checked.</p>
+          <div class="flex flex-wrap gap-2 mt-6"><span class="tag" data-i18n="degree">B.Eng. Computer Engineering</span><span class="tag" data-i18n="educationDates">2023–Present</span><span class="tag">HCMUT · VNU-HCM</span></div>
+        </article>
+
+        <article class="card p-7 md:col-span-2 reveal flex flex-col" style="background:var(--tint)">
+          <i data-lucide="orbit" class="w-7 h-7 accent mb-6" aria-hidden="true"></i>
+          <p class="eyebrow" data-i18n="milestone">Challenge milestone</p>
+          <h3 class="text-xl font-semibold mt-3 tracking-tight">NASA Space Apps Challenge 2026</h3>
+          <p class="muted text-sm leading-7 mt-4" data-i18n="nasaMilestone">Participant. Contributed to Nhịp nước, an interactive story and field-survey dashboard connecting software development with a space and science challenge.</p>
+          <a href="#project-nasa" class="project-link mt-auto pt-6"><span data-i18n="viewProject">View project</span><i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
+        </article>
+
+        <article class="card p-7 md:col-span-4 reveal">
+          <div class="flex flex-wrap justify-between gap-2"><p class="eyebrow" data-i18n="roadmap">Career direction</p><span class="mono muted text-[10px]" data-i18n="roadmapPeriod">NEXT 1–3 YEARS / GOALS</span></div>
+          <div class="grid sm:grid-cols-3 gap-6 mt-7">
+            <div><span class="mono accent text-[11px]" data-i18n="goalOneStep">01 / Build depth</span><h3 class="text-sm font-semibold mt-3">Embedded Software</h3><p class="muted text-xs leading-6 mt-2" data-i18n="goalOne">Strengthen firmware design, peripheral drivers, timing analysis, and hardware debugging.</p></div>
+            <div><span class="mono accent text-[11px]" data-i18n="goalTwoStep">02 / Connect systems</span><h3 class="text-sm font-semibold mt-3">IoT Architecture</h3><p class="muted text-xs leading-6 mt-2" data-i18n="goalTwo">Grow from device telemetry into reliable edge-to-application system design.</p></div>
+            <div><span class="mono accent text-[11px]" data-i18n="goalThreeStep">03 / Expand scope</span><h3 class="text-sm font-semibold mt-3">Hardware & Robotics</h3><p class="muted text-xs leading-6 mt-2" data-i18n="goalThree">Develop RTL verification skills and explore hardware–software integration for robotics.</p></div>
+          </div>
+        </article>
+
+        <article class="card p-7 md:col-span-2 reveal">
+          <p class="eyebrow" data-i18n="benchmarkLabel">Measured in coursework</p>
+          <p class="mono text-4xl font-medium mt-5">≈923×</p>
+          <h3 class="text-sm font-semibold mt-3">BDD vs. BFS</h3>
+          <p class="muted text-xs leading-6 mt-3" data-i18n="benchmarkDescription">Reported speedup on the toolkit’s 20-process, 1,048,576-state benchmark. Results depend on the model.</p>
+          <a href="https://github.com/stan0904/MM_2025_Project_final#experimental-results-and-performance" target="_blank" rel="noopener noreferrer" class="project-link mt-5"><span data-i18n="readBenchmark">Read benchmark</span><i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="wrap section">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8 reveal">
+        <div><p class="eyebrow mb-3" data-i18n="projectsLabel">02 / Selected work</p><h2 class="heading" data-i18n="projectsTitle">Built to understand. Tested to improve.</h2></div>
+        <a href="https://github.com/stan0904?tab=repositories" target="_blank" rel="noopener noreferrer" class="project-link shrink-0"><span data-i18n="allRepos">All repositories</span><i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
+      </div>
+      <div class="flex flex-wrap gap-1 p-1 rounded-xl mb-7 w-fit" style="background:var(--raised)" role="group" data-i18n-aria="filterLabel" aria-label="Filter projects">
+        <button data-filter="all" class="filter" aria-pressed="true" data-i18n="filterAll">All projects</button>
+        <button data-filter="embedded" class="filter" aria-pressed="false" data-i18n="filterEmbedded">Embedded & FPGA</button>
+        <button data-filter="software" class="filter" aria-pressed="false" data-i18n="filterSoftware">Software & Systems</button>
+      </div>
+      <p id="filter-status" class="sr-only" role="status" aria-live="polite"></p>
+
+      <div id="project-grid" class="grid md:grid-cols-2 gap-4">
+        <article class="card project lift reveal md:col-span-2" data-category="embedded">
+          <div class="grid lg:grid-cols-[1.5fr_1fr] gap-8">
+            <div>
+              <div class="flex flex-wrap justify-between gap-3 mb-6"><span class="mono muted text-[10px]">01 / FPGA & RTL</span><span class="badge" data-i18n="gcdBadge">Arty Z7 board demo</span></div>
+              <h3 class="text-2xl md:text-3xl font-semibold tracking-tight">GCD Arithmetic Core</h3>
+              <p class="description" data-i18n="gcdProblem">Problem: translate arithmetic algorithms into predictable hardware with consistent interfaces.</p>
+              <p class="description" data-i18n="gcdSolution">Built parameterized Verilog-2001 cores for subtraction, modulo, binary, extended, and rational GCD. A shared start/ready/busy/done handshake connects each core to the Arty Z7 demo.</p>
+              <p class="description" data-i18n="gcdVerification">Directed and randomized testbenches compare outputs against software reference models. XSim and Icarus regression scripts include timeout watchdogs.</p>
+              <div class="flex flex-wrap gap-2 mt-5"><span class="tag">Verilog-2001</span><span class="tag">Vivado / XSim</span><span class="tag">Tcl</span><span class="tag">Arty Z7</span></div>
+              <div class="flex flex-wrap gap-6 mt-7">
+                <a href="https://github.com/stan0904/Logic_Design_Project" target="_blank" rel="noopener noreferrer" class="project-link"><i data-lucide="github" class="icon" aria-hidden="true"></i><span data-i18n="source">Source code</span></a>
+                <a href="https://github.com/stan0904/Logic_Design_Project#3-on-board-demo-controls" target="_blank" rel="noopener noreferrer" class="project-link"><span data-i18n="demoGuide">Board demo guide</span><i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
+              </div>
+            </div>
+            <div class="border rule rounded-xl p-6 mono flex flex-col justify-center" style="background:var(--bg)">
+              <p class="muted text-[10px] tracking-widest mb-7" data-i18n="gcdExample">GCD / ALGORITHM EXAMPLE</p>
+              <div class="flex justify-between text-sm mb-3"><span class="muted">a_in</span><span>1071</span></div>
+              <div class="flex justify-between text-sm"><span class="muted">b_in</span><span>462</span></div>
+              <div class="signal" aria-hidden="true"></div>
+              <div class="flex justify-between items-end"><span class="muted text-sm">gcd_out</span><span class="accent text-5xl">21</span></div>
+              <p class="muted text-[10px] leading-6 mt-7" data-i18n="gcdDiagramNote">Parameterized datapath. Unified handshake.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card project lift reveal" data-category="embedded">
+          <div class="flex justify-between gap-3 mb-6"><i data-lucide="microchip" class="w-6 h-6 accent" aria-hidden="true"></i><span class="badge" data-i18n="stmBadge">Responsive control</span></div>
+          <p class="mono muted text-[10px] mb-3">02 / MICROCONTROLLER FIRMWARE</p>
+          <h3 class="text-xl font-semibold tracking-tight">STM32 Embedded Systems Labs</h3>
+          <p class="description" data-i18n="stmProblem">Problem: handle peripheral input and timed tasks without making the control loop unresponsive.</p>
+          <p class="description" data-i18n="stmSolution">Developed C firmware using STM32 HAL, FSMs, and cooperative scheduling. Integrated UART, ADC, timer interrupts, button debouncing, and LED displays; debugged behavior with STM32CubeIDE and Proteus.</p>
+          <div class="flex flex-wrap gap-2 mt-5"><span class="tag">C / STM32 HAL</span><span class="tag">FSM</span><span class="tag">UART / ADC</span><span class="tag">Proteus</span></div>
+          <div class="mt-auto pt-7"><a href="https://github.com/stan0904/Lab_4_MCU-MPU" target="_blank" rel="noopener noreferrer" class="project-link"><i data-lucide="github" class="icon" aria-hidden="true"></i><span data-i18n="labSource">Browse lab source</span><i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a></div>
+        </article>
+
+        <article class="card project lift reveal" data-category="embedded">
+          <div class="flex justify-between gap-3 mb-6"><i data-lucide="radio" class="w-6 h-6 cyan" aria-hidden="true"></i><span class="badge" data-i18n="iotBadge">On-device TinyML</span></div>
+          <p class="mono muted text-[10px] mb-3">03 / IoT & EDGE</p>
+          <h3 class="text-xl font-semibold tracking-tight">ESP32 IoT & TinyML System</h3>
+          <p class="description" data-i18n="iotProblem">Problem: balance sensing, communication, and inference on a resource-constrained microcontroller.</p>
+          <p class="description" data-i18n="iotSolution">Built an ESP32/YoloUNO system in PlatformIO, combining sensors and displays with MQTT, WebSocket telemetry, remote control, and on-device TinyML anomaly detection.</p>
+          <div class="flex flex-wrap gap-2 mt-5"><span class="tag">ESP32 / YoloUNO</span><span class="tag">PlatformIO</span><span class="tag">MQTT</span><span class="tag">TinyML</span></div>
+          <div class="mt-auto pt-7"><a href="https://github.com/stan0904/PlatformIO_Yolo-UNO_CoreIoT_RTOS_Project" target="_blank" rel="noopener noreferrer" class="project-link"><i data-lucide="github" class="icon" aria-hidden="true"></i><span data-i18n="platformRepo">PlatformIO repository</span><i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a></div>
+        </article>
+
+        <article class="card project lift reveal" data-category="software">
+          <div class="flex justify-between gap-3 mb-6"><i data-lucide="workflow" class="w-6 h-6 accent" aria-hidden="true"></i><span class="badge" data-i18n="petriBadge">1M+ states analyzed</span></div>
+          <p class="mono muted text-[10px] mb-3">04 / ALGORITHMS & VERIFICATION</p>
+          <h3 class="text-xl font-semibold tracking-tight">Petri Net Analysis Toolkit</h3>
+          <p class="description" data-i18n="petriProblem">Problem: explicit state enumeration becomes expensive as concurrency grows.</p>
+          <p class="description" data-i18n="petriSolution">Implemented PNML parsing, BFS and BDD reachability, and ILP-assisted deadlock detection and optimal-marking search for 1-safe Petri nets.</p>
+          <p class="description" data-i18n="petriResult">Documented 20-process benchmark: approximately 121.96 s with BFS versus 132.12 ms with BDD.</p>
+          <div class="flex flex-wrap gap-2 mt-5"><span class="tag">Python</span><span class="tag">BDD / BFS</span><span class="tag">PuLP / ILP</span></div>
+          <div class="mt-auto pt-7"><a href="https://github.com/stan0904/MM_2025_Project_final" target="_blank" rel="noopener noreferrer" class="project-link"><i data-lucide="github" class="icon" aria-hidden="true"></i><span data-i18n="sourceBenchmarks">Source & benchmarks</span><i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a></div>
+        </article>
+
+        <article id="project-nasa" class="card project lift reveal" data-category="software">
+          <div class="flex justify-between gap-3 mb-6"><i data-lucide="earth" class="w-6 h-6 cyan" aria-hidden="true"></i><span class="badge">NASA Space Apps 2026</span></div>
+          <p class="mono muted text-[10px] mb-3">05 / INTERACTIVE WEB SYSTEMS</p>
+          <h3 class="text-xl font-semibold tracking-tight">Nhịp nước / Water Rhythm</h3>
+          <p class="description" data-i18n="nasaProblem">Problem: support interactive exploration and field-survey data entry when connectivity is limited.</p>
+          <p class="description" data-i18n="nasaSolution">Contributed to a buildless HTML/CSS/JavaScript story and dashboard with local drafts, IndexedDB, CSV export, and service-worker app-shell caching.</p>
+          <p class="description" data-i18n="nasaNote">Bilingual interface with illustrative SAR previews. Simulated previews are not validated flood observations.</p>
+          <div class="flex flex-wrap gap-2 mt-5"><span class="tag">JavaScript</span><span class="tag">IndexedDB</span><span class="tag">Service Worker</span><span class="tag">VI / EN</span></div>
+          <div class="mt-auto pt-7 flex flex-wrap justify-between gap-3">
+            <a href="mailto:phamgiakhiem94@gmail.com?subject=Water%20Rhythm%20project" class="project-link"><span data-i18n="discussProject">Discuss this project</span><i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
+            <span class="mono muted text-[10px]" data-i18n="privateRepo">Private repository</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" class="wrap section">
+      <div class="reveal mb-8"><p class="eyebrow mb-3" data-i18n="skillsLabel">03 / Technical toolkit</p><h2 class="heading" data-i18n="skillsTitle">A stack across the boundary.</h2><p class="muted text-sm mt-4" data-i18n="skillsDescription">Tools used across coursework, board development, and project work.</p></div>
+      <div class="grid md:grid-cols-3 gap-4">
+        <article class="card p-7 reveal">
+          <i data-lucide="code-2" class="w-6 h-6 accent mb-6" aria-hidden="true"></i>
+          <h3 class="font-semibold" data-i18n="languages">Languages</h3>
+          <p class="muted text-xs leading-6 mt-2 mb-5" data-i18n="languagesDescription">Firmware, RTL, and application logic.</p>
+          <div class="flex flex-wrap gap-2"><span class="tag">C</span><span class="tag">C++</span><span class="tag">Verilog-2001</span><span class="tag">VHDL</span><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">HTML / CSS</span></div>
+        </article>
+        <article class="card p-7 reveal">
+          <i data-lucide="cpu" class="w-6 h-6 cyan mb-6" aria-hidden="true"></i>
+          <h3 class="font-semibold" data-i18n="hardware">Embedded & Hardware</h3>
+          <p class="muted text-xs leading-6 mt-2 mb-5" data-i18n="hardwareDescription">Physical interfaces and predictable behavior.</p>
+          <div class="flex flex-wrap gap-2"><span class="tag">STM32 HAL</span><span class="tag">ESP32</span><span class="tag">Arty Z7 FPGA</span><span class="tag">UART / ADC / GPIO</span><span class="tag">Timer interrupts</span><span class="tag">FSM</span><span class="tag">Cooperative scheduling</span><span class="tag">MQTT / WebSocket</span><span class="tag">TinyML</span></div>
+        </article>
+        <article class="card p-7 reveal">
+          <i data-lucide="terminal" class="w-6 h-6 accent mb-6" aria-hidden="true"></i>
+          <h3 class="font-semibold" data-i18n="tools">Tools & Workflow</h3>
+          <p class="muted text-xs leading-6 mt-2 mb-5" data-i18n="toolsDescription">Build, simulate, debug, and collaborate.</p>
+          <div class="flex flex-wrap gap-2"><span class="tag">Git</span><span class="tag">Linux / Unix</span><span class="tag">STM32CubeIDE</span><span class="tag">PlatformIO</span><span class="tag">Proteus</span><span class="tag">Vivado / XSim</span><span class="tag">Icarus Verilog</span><span class="tag">Makefile</span><span class="tag">Tcl</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience" class="wrap section">
+      <div class="grid md:grid-cols-[.85fr_1.15fr] gap-10 md:gap-20">
+        <div class="reveal">
+          <p class="eyebrow mb-3" data-i18n="experienceLabel">04 / Experience & milestones</p>
+          <h2 class="heading" data-i18n="experienceTitle">Learning by building things.</h2>
+          <p class="muted text-sm leading-7 mt-5" data-i18n="experienceDescription">Academic projects, technical community work, and a growing focus on embedded engineering.</p>
+          <button data-open-resume class="btn mt-6"><span data-i18n="fullResume">View full resume</span><i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></button>
+        </div>
+        <div class="reveal">
+          <article class="timeline"><p class="mono muted text-[10px] mb-2" data-i18n="educationDates">2023–Present</p><h3 class="font-semibold" data-i18n="degree">B.Eng. Computer Engineering</h3><p class="accent text-xs mt-2">HCMUT · VNU-HCM</p><p class="muted text-sm leading-7 mt-3" data-i18n="coursework">Coursework: Embedded Systems, Microprocessors, Computer Architecture, Operating Systems, Digital Logic Design, and Data Structures & Algorithms.</p></article>
+          <article class="timeline"><p class="mono muted text-[10px] mb-2" data-i18n="educationDates">2023–Present</p><h3 class="font-semibold" data-i18n="usacRole">Technical Board Member</h3><p class="accent text-xs mt-2">University of Science Astronomy Club · USAC</p><p class="muted text-sm leading-7 mt-3" data-i18n="usacDescription">Contributed to astronomy outreach and scientific-learning events.</p></article>
+          <article class="timeline"><p class="mono muted text-[10px] mb-2" data-i18n="nasaDate">November 2026</p><h3 class="font-semibold">NASA Space Apps Challenge</h3><p class="muted text-sm leading-7 mt-3" data-i18n="nasaExperience">Participant in a collaborative space and science challenge.</p></article>
+          <article class="timeline"><p class="mono muted text-[10px] mb-2" data-i18n="certDate">Certification / 2026–2030</p><h3 class="font-semibold">Microsoft Office Specialist: Excel</h3><p class="muted text-sm mt-3"><span data-i18n="score">Score:</span> <span class="mono accent">900 / 1000</span></p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="wrap section">
+      <div class="card p-7 md:p-12 reveal" style="background:var(--tint)">
+        <div class="grid md:grid-cols-[1.1fr_1fr] gap-9 items-center">
+          <div><p class="eyebrow mb-4" data-i18n="contactLabel">05 / Let’s connect</p><h2 class="heading" data-i18n="contactTitle">Have a system worth building?</h2><p class="muted text-sm leading-7 mt-5" data-i18n="contactDescription">I’m seeking an Embedded Software Intern role and welcome conversations about IoT, FPGA verification, and software engineering opportunities.</p></div>
+          <div>
+            <a href="mailto:phamgiakhiem94@gmail.com" class="text-base sm:text-xl font-semibold tracking-tight break-all hover:underline underline-offset-8">phamgiakhiem94@gmail.com</a>
+            <div class="flex flex-wrap gap-3 mt-6"><a href="mailto:phamgiakhiem94@gmail.com" class="btn primary"><i data-lucide="mail" class="icon" aria-hidden="true"></i><span data-i18n="getInTouch">Get in touch</span></a><button data-copy-email class="btn"><i data-lucide="copy" class="icon" aria-hidden="true"></i><span data-i18n="copyEmail">Copy email</span></button></div>
+            <div class="flex gap-6 mt-7">
+              <a href="https://github.com/stan0904" target="_blank" rel="noopener noreferrer" class="project-link">GitHub<i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
+              <a href="https://www.linkedin.com/in/gia-khiem-pham/" target="_blank" rel="noopener noreferrer" class="project-link">LinkedIn<i data-lucide="arrow-up-right" class="icon" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap border-t rule py-7 flex flex-col sm:flex-row justify-between gap-4 text-[11px] muted">
+    <p>© <span id="year">2026</span> Phạm Gia Khiêm <span class="mono ml-2">/ stan0904</span></p>
+    <a href="#home" class="inline-flex items-center gap-2 hover:underline"><span data-i18n="backTop">Back to top</span><i data-lucide="arrow-up" class="w-3 h-3" aria-hidden="true"></i></a>
+  </footer>
+
+  <dialog id="resume" aria-labelledby="resume-title">
+    <div class="resume-toolbar sticky top-0 glass border-b rule flex flex-wrap justify-between items-center gap-3 p-4">
+      <h2 id="resume-title" class="text-sm font-semibold" data-i18n="resume">Resume / CV</h2>
+      <div class="flex gap-2"><button id="print-resume" class="btn primary"><i data-lucide="printer" class="icon" aria-hidden="true"></i><span data-i18n="print">Print / Save PDF</span></button><button id="close-resume" class="btn icon-btn" data-i18n-aria="closeResume" aria-label="Close resume"><i data-lucide="x" class="icon" aria-hidden="true"></i></button></div>
+    </div>
+    <div class="resume-content">
+      <h2 class="text-3xl font-bold tracking-tight">Phạm Gia Khiêm</h2>
+      <p class="mt-2" data-i18n="resumeSubtitle">Computer Engineering Student · Embedded Software Intern Candidate</p>
+      <p class="muted mt-2"><span data-i18n="location">Ho Chi Minh City, Vietnam</span> · 0898430904<br><a href="mailto:phamgiakhiem94@gmail.com">phamgiakhiem94@gmail.com</a><br><a href="https://github.com/stan0904">github.com/stan0904</a> · <a href="https://www.linkedin.com/in/gia-khiem-pham/">LinkedIn: gia-khiem-pham</a></p>
+      <h3 data-i18n="resumeProfile">Profile</h3>
+      <p data-i18n="resumeProfileDescription">Computer Engineering student at HCMUT seeking an Embedded Software Intern role. Foundation in C/C++, STM32 and ESP32 firmware, peripheral interfacing, and hardware–software debugging. Experienced in sensor integration, resource-constrained development, and testing with simulators and hardware boards.</p>
+      <h3 data-i18n="resumeEducation">Education</h3>
+      <p><strong>HCMUT · VNU-HCM</strong> · <span data-i18n="educationDates">2023–Present</span><br><span data-i18n="degree">B.Eng. Computer Engineering</span></p>
+      <p data-i18n="coursework">Coursework: Embedded Systems, Microprocessors, Computer Architecture, Operating Systems, Digital Logic Design, and Data Structures & Algorithms.</p>
+      <h3 data-i18n="resumeProjects">Project Experience</h3>
+      <p><strong>GCD Arithmetic Core · 2026</strong><br><span data-i18n="resumeGcd">Parameterized Verilog-2001 GCD cores with standardized handshake interfaces and an Arty Z7 demo. Automated XSim and Icarus regressions use directed/random cases, reference-model checks, and timeout watchdogs.</span></p>
+      <p><strong>STM32 Embedded Systems Labs · 2025</strong><br><span data-i18n="resumeStm">C firmware using STM32 HAL, FSMs, and cooperative scheduling. Configured UART, ADC, timer interrupts, button debouncing, and LED displays; debugged with STM32CubeIDE and Proteus.</span></p>
+      <p><strong>ESP32 / YoloUNO IoT & TinyML · 11–12/2025</strong><br><span data-i18n="resumeIot">Integrated sensors and displays with MQTT, WebSocket telemetry, remote control, and on-device TinyML anomaly detection in PlatformIO.</span></p>
+      <p><strong>Petri Net Analysis Toolkit · 2025</strong><br><span data-i18n="resumePetri">PNML parsing, BFS/BDD reachability, and ILP-based analysis for 1-safe Petri nets. Benchmarked 1,048,576 states with approximately 900× BDD speedup over BFS in the large test case.</span></p>
+      <p><strong>Neural Network Systems Coursework · C++ · 2024</strong><br><span data-i18n="resumeNn">Implemented modular classification pipelines with custom linked lists and dynamic arrays, dataset/dataloader abstractions, FC/ReLU/Softmax layers, and Makefile automation.</span></p>
+      <h3 data-i18n="skills">Skills</h3>
+      <p>C / C++ · Python · Verilog-2001 · VHDL · STM32 HAL · ESP32 · PlatformIO · FSM · UART / ADC / GPIO · MQTT / WebSocket · TinyML · Arty Z7 · Vivado XSim · STM32CubeIDE · Proteus · Makefile · Git · Linux/Unix</p>
+      <h3 data-i18n="resumeActivities">Activities & Certifications</h3>
+      <p data-i18n="resumeNasa">NASA Space Apps Challenge 2026 — Participant.</p>
+      <p data-i18n="resumeUsac">USAC Technical Board Member, 2023–Present — astronomy outreach and scientific-learning events.</p>
+      <p>Microsoft Office Specialist: Excel · 900/1000 · 2026–2030<br>IELTS Academic · 6.5 · 2022–2024</p>
+      <h3 data-i18n="spokenLanguages">Spoken languages</h3>
+      <p data-i18n="languageProficiency">Vietnamese: Native · English: Fluent</p>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="language-status" class="sr-only" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const translations = {
+        en: {
+          skip: 'Skip to content',
+          navigation: 'Main navigation',
+          homeLabel: 'Gia Khiêm, home',
+          languageLabel: 'Website language',
+          overview: 'Overview',
+          projects: 'Projects',
+          skills: 'Skills',
+          experience: 'Experience',
+          contact: 'Contact',
+          resume: 'Resume / CV',
+          status: 'Seeking an Embedded Software Intern role',
+          heroTitle: 'Hardware roots. Systems mindset.',
+          heroDescription: 'I connect low-level logic with useful systems: Verilog cores, STM32 firmware, and ESP32 devices. Clear interfaces, responsive control, and testable behavior guide my work.',
+          explore: 'Explore projects',
+          copyEmail: 'Copy email',
+          location: 'Ho Chi Minh City, Vietnam',
+          focusLabel: 'Engineering focus',
+          focusDescription: 'From a clock edge to a connected device.',
+          microcontrollers: '01 / Microcontrollers',
+          logic: '02 / Programmable logic',
+          connected: '03 / Connected systems',
+          process: 'DESIGN → BUILD → VERIFY',
+          metricCode: 'Firmware & systems foundation',
+          metricCoresValue: '5 GCD variants',
+          metricCores: 'Implemented in Verilog',
+          metricStates: 'States in a Petri net benchmark',
+          metricNASA: 'Space Apps Challenge participant',
+          overviewLabel: '01 / Overview',
+          overviewTitle: 'Curious at every layer.',
+          aboutLabel: 'Education & engineering mindset',
+          aboutTitle: 'Understand the system. Then build it.',
+          aboutDescription: 'I’m a Computer Engineering student at Ho Chi Minh City University of Technology, VNU-HCM. I enjoy tracing a system from physical inputs and timing constraints through firmware and application logic.',
+          aboutMethod: 'My projects combine board development with simulation, automated testbenches, and software reference models. I aim for interfaces that are easy to understand and results that can be checked.',
+          degree: 'B.Eng. Computer Engineering',
+          educationDates: '2023–Present',
+          milestone: 'Challenge milestone',
+          nasaMilestone: 'Participant. Contributed to Nhịp nước, an interactive story and field-survey dashboard connecting software development with a space and science challenge.',
+          viewProject: 'View project',
+          roadmap: 'Career direction',
+          roadmapPeriod: 'NEXT 1–3 YEARS / GOALS',
+          goalOneStep: '01 / Build depth',
+          goalOne: 'Strengthen firmware design, peripheral drivers, timing analysis, and hardware debugging.',
+          goalTwoStep: '02 / Connect systems',
+          goalTwo: 'Grow from device telemetry into reliable edge-to-application system design.',
+          goalThreeStep: '03 / Expand scope',
+          goalThree: 'Develop RTL verification skills and explore hardware–software integration for robotics.',
+          benchmarkLabel: 'Measured in coursework',
+          benchmarkDescription: 'Reported speedup on the toolkit’s 20-process, 1,048,576-state benchmark. Results depend on the model.',
+          readBenchmark: 'Read benchmark',
+          projectsLabel: '02 / Selected work',
+          projectsTitle: 'Built to understand. Tested to improve.',
+          allRepos: 'All repositories',
+          filterLabel: 'Filter projects',
+          filterAll: 'All projects',
+          filterEmbedded: 'Embedded & FPGA',
+          filterSoftware: 'Software & Systems',
+          gcdBadge: 'Arty Z7 board demo',
+          gcdProblem: 'Problem: translate arithmetic algorithms into predictable hardware with consistent interfaces.',
+          gcdSolution: 'Built parameterized Verilog-2001 cores for subtraction, modulo, binary, extended, and rational GCD. A shared start/ready/busy/done handshake connects each core to the Arty Z7 demo.',
+          gcdVerification: 'Directed and randomized testbenches compare outputs against software reference models. XSim and Icarus regression scripts include timeout watchdogs.',
+          source: 'Source code',
+          demoGuide: 'Board demo guide',
+          gcdExample: 'GCD / ALGORITHM EXAMPLE',
+          gcdDiagramNote: 'Parameterized datapath. Unified handshake.',
+          stmBadge: 'Responsive control',
+          stmProblem: 'Problem: handle peripheral input and timed tasks without making the control loop unresponsive.',
+          stmSolution: 'Developed C firmware using STM32 HAL, FSMs, and cooperative scheduling. Integrated UART, ADC, timer interrupts, button debouncing, and LED displays; debugged behavior with STM32CubeIDE and Proteus.',
+          labSource: 'Browse lab source',
+          iotBadge: 'On-device TinyML',
+          iotProblem: 'Problem: balance sensing, communication, and inference on a resource-constrained microcontroller.',
+          iotSolution: 'Built an ESP32/YoloUNO system in PlatformIO, combining sensors and displays with MQTT, WebSocket telemetry, remote control, and on-device TinyML anomaly detection.',
+          platformRepo: 'PlatformIO repository',
+          petriBadge: '1M+ states analyzed',
+          petriProblem: 'Problem: explicit state enumeration becomes expensive as concurrency grows.',
+          petriSolution: 'Implemented PNML parsing, BFS and BDD reachability, and ILP-assisted deadlock detection and optimal-marking search for 1-safe Petri nets.',
+          petriResult: 'Documented 20-process benchmark: approximately 121.96 s with BFS versus 132.12 ms with BDD.',
+          sourceBenchmarks: 'Source & benchmarks',
+          nasaProblem: 'Problem: support interactive exploration and field-survey data entry when connectivity is limited.',
+          nasaSolution: 'Contributed to a buildless HTML/CSS/JavaScript story and dashboard with local drafts, IndexedDB, CSV export, and service-worker app-shell caching.',
+          nasaNote: 'Bilingual interface with illustrative SAR previews. Simulated previews are not validated flood observations.',
+          discussProject: 'Discuss this project',
+          privateRepo: 'Private repository',
+          skillsLabel: '03 / Technical toolkit',
+          skillsTitle: 'A stack across the boundary.',
+          skillsDescription: 'Tools used across coursework, board development, and project work.',
+          languages: 'Languages',
+          languagesDescription: 'Firmware, RTL, and application logic.',
+          hardware: 'Embedded & Hardware',
+          hardwareDescription: 'Physical interfaces and predictable behavior.',
+          tools: 'Tools & Workflow',
+          toolsDescription: 'Build, simulate, debug, and collaborate.',
+          experienceLabel: '04 / Experience & milestones',
+          experienceTitle: 'Learning by building things.',
+          experienceDescription: 'Academic projects, technical community work, and a growing focus on embedded engineering.',
+          fullResume: 'View full resume',
+          coursework: 'Coursework: Embedded Systems, Microprocessors, Computer Architecture, Operating Systems, Digital Logic Design, and Data Structures & Algorithms.',
+          usacRole: 'Technical Board Member',
+          usacDescription: 'Contributed to astronomy outreach and scientific-learning events.',
+          nasaDate: 'November 2026',
+          nasaExperience: 'Participant in a collaborative space and science challenge.',
+          certDate: 'Certification / 2026–2030',
+          score: 'Score:',
+          contactLabel: '05 / Let’s connect',
+          contactTitle: 'Have a system worth building?',
+          contactDescription: 'I’m seeking an Embedded Software Intern role and welcome conversations about IoT, FPGA verification, and software engineering opportunities.',
+          getInTouch: 'Get in touch',
+          backTop: 'Back to top',
+          print: 'Print / Save PDF',
+          closeResume: 'Close resume',
+          resumeSubtitle: 'Computer Engineering Student · Embedded Software Intern Candidate',
+          resumeProfile: 'Profile',
+          resumeProfileDescription: 'Computer Engineering student at HCMUT seeking an Embedded Software Intern role. Foundation in C/C++, STM32 and ESP32 firmware, peripheral interfacing, and hardware–software debugging. Experienced in sensor integration, resource-constrained development, and testing with simulators and hardware boards.',
+          resumeEducation: 'Education',
+          resumeProjects: 'Project Experience',
+          resumeGcd: 'Parameterized Verilog-2001 GCD cores with standardized handshake interfaces and an Arty Z7 demo. Automated XSim and Icarus regressions use directed/random cases, reference-model checks, and timeout watchdogs.',
+          resumeStm: 'C firmware using STM32 HAL, FSMs, and cooperative scheduling. Configured UART, ADC, timer interrupts, button debouncing, and LED displays; debugged with STM32CubeIDE and Proteus.',
+          resumeIot: 'Integrated sensors and displays with MQTT, WebSocket telemetry, remote control, and on-device TinyML anomaly detection in PlatformIO.',
+          resumePetri: 'PNML parsing, BFS/BDD reachability, and ILP-based analysis for 1-safe Petri nets. Benchmarked 1,048,576 states with approximately 900× BDD speedup over BFS in the large test case.',
+          resumeNn: 'Implemented modular classification pipelines with custom linked lists and dynamic arrays, dataset/dataloader abstractions, FC/ReLU/Softmax layers, and Makefile automation.',
+          resumeActivities: 'Activities & Certifications',
+          resumeNasa: 'NASA Space Apps Challenge 2026 — Participant.',
+          resumeUsac: 'USAC Technical Board Member, 2023–Present — astronomy outreach and scientific-learning events.',
+          spokenLanguages: 'Spoken languages',
+          languageProficiency: 'Vietnamese: Native · English: Fluent',
+          lightTheme: 'Switch to light theme',
+          darkTheme: 'Switch to dark theme',
+          openMenu: 'Open navigation',
+          closeMenu: 'Close navigation',
+          copied: 'Email copied. Let’s build something.',
+          copyFallback: 'Copy manually:',
+          filterAnnouncement: 'Projects shown:',
+          languageChanged: 'Website language: English',
+          pageTitle: 'Phạm Gia Khiêm | Embedded Systems, IoT & FPGA',
+          pageDescription: 'Phạm Gia Khiêm — Computer Engineering student at HCMUT, VNU-HCM. STM32 firmware, ESP32 IoT, Verilog FPGA design, and software systems.'
+        },
+        vi: {
+          skip: 'Đến nội dung chính',
+          navigation: 'Điều hướng chính',
+          homeLabel: 'Gia Khiêm, trang đầu',
+          languageLabel: 'Ngôn ngữ website',
+          overview: 'Tổng quan',
+          projects: 'Dự án',
+          skills: 'Kỹ năng',
+          experience: 'Kinh nghiệm',
+          contact: 'Liên hệ',
+          resume: 'Hồ sơ / CV',
+          status: 'Đang tìm vị trí Embedded Software Intern',
+          heroTitle: 'Hiểu phần cứng. Tư duy hệ thống.',
+          heroDescription: 'Tôi kết nối logic cấp thấp với hệ thống thực tế: từ Verilog core, firmware STM32 đến thiết bị ESP32. Tôi chú trọng giao tiếp rõ ràng giữa các thành phần, khả năng đáp ứng và hành vi có thể kiểm chứng.',
+          explore: 'Khám phá dự án',
+          copyEmail: 'Sao chép email',
+          location: 'TP. Hồ Chí Minh, Việt Nam',
+          focusLabel: 'Định hướng kỹ thuật',
+          focusDescription: 'Từ cạnh xung clock đến thiết bị kết nối.',
+          microcontrollers: '01 / Vi điều khiển',
+          logic: '02 / Logic lập trình',
+          connected: '03 / Hệ thống kết nối',
+          process: 'THIẾT KẾ → HIỆN THỰC → KIỂM CHỨNG',
+          metricCode: 'Nền tảng firmware và hệ thống',
+          metricCoresValue: '5 biến thể GCD',
+          metricCores: 'Hiện thực bằng Verilog',
+          metricStates: 'Trạng thái trong benchmark Petri net',
+          metricNASA: 'Tham gia Space Apps Challenge',
+          overviewLabel: '01 / Tổng quan',
+          overviewTitle: 'Tìm hiểu hệ thống từ từng lớp.',
+          aboutLabel: 'Học vấn & tư duy kỹ thuật',
+          aboutTitle: 'Hiểu hệ thống trước khi hiện thực.',
+          aboutDescription: 'Tôi là sinh viên ngành Kỹ thuật Máy tính tại Trường Đại học Bách khoa, ĐHQG TP.HCM. Tôi thích tìm hiểu hệ thống từ tín hiệu đầu vào, ràng buộc thời gian đến firmware và logic ứng dụng.',
+          aboutMethod: 'Trong các dự án, tôi kết hợp phát triển trên board với mô phỏng, testbench tự động và mô hình tham chiếu bằng phần mềm. Mục tiêu là giao tiếp giữa các thành phần dễ hiểu và kết quả có thể kiểm tra.',
+          degree: 'Chương trình kỹ sư Kỹ thuật Máy tính',
+          educationDates: '2023–Hiện tại',
+          milestone: 'Dấu mốc tham gia',
+          nasaMilestone: 'Thành viên tham gia cuộc thi. Đóng góp vào Nhịp nước, trải nghiệm kể chuyện tương tác và dashboard khảo sát thực địa, kết nối phát triển phần mềm với chủ đề không gian và khoa học.',
+          viewProject: 'Xem dự án',
+          roadmap: 'Định hướng nghề nghiệp',
+          roadmapPeriod: 'MỤC TIÊU TRONG 1–3 NĂM TỚI',
+          goalOneStep: '01 / Đào sâu nền tảng',
+          goalOne: 'Củng cố thiết kế firmware, peripheral driver, phân tích thời gian và debug trên phần cứng.',
+          goalTwoStep: '02 / Kết nối hệ thống',
+          goalTwo: 'Từ telemetry của thiết bị, tiến tới thiết kế hệ thống đáng tin cậy từ edge đến ứng dụng.',
+          goalThreeStep: '03 / Mở rộng chuyên môn',
+          goalThree: 'Phát triển kỹ năng RTL verification và tìm hiểu tích hợp phần cứng–phần mềm cho robotics.',
+          benchmarkLabel: 'Kết quả từ đồ án môn học',
+          benchmarkDescription: 'Mức tăng tốc được báo cáo trên benchmark 20 tiến trình với 1.048.576 trạng thái. Kết quả phụ thuộc mô hình.',
+          readBenchmark: 'Xem benchmark',
+          projectsLabel: '02 / Dự án tiêu biểu',
+          projectsTitle: 'Hiện thực để hiểu. Kiểm thử để cải thiện.',
+          allRepos: 'Tất cả repository',
+          filterLabel: 'Lọc dự án',
+          filterAll: 'Tất cả dự án',
+          filterEmbedded: 'Embedded & FPGA',
+          filterSoftware: 'Software & Systems',
+          gcdBadge: 'Demo trên board Arty Z7',
+          gcdProblem: 'Bài toán: chuyển thuật toán số học thành phần cứng có hành vi rõ ràng và giao tiếp nhất quán.',
+          gcdSolution: 'Hiện thực các core Verilog-2001 có tham số cho GCD dạng trừ, modulo, nhị phân, mở rộng và hữu tỉ. Giao thức handshake start/ready/busy/done thống nhất kết nối các core với demo Arty Z7.',
+          gcdVerification: 'Testbench có ca kiểm thử định hướng và ngẫu nhiên, đối chiếu kết quả với mô hình phần mềm. Script regression XSim và Icarus có watchdog để phát hiện timeout.',
+          source: 'Mã nguồn',
+          demoGuide: 'Hướng dẫn demo trên board',
+          gcdExample: 'GCD / VÍ DỤ THUẬT TOÁN',
+          gcdDiagramNote: 'Datapath có tham số. Handshake thống nhất.',
+          stmBadge: 'Điều khiển có khả năng đáp ứng',
+          stmProblem: 'Bài toán: xử lý tín hiệu ngoại vi và tác vụ định thời mà vẫn giữ vòng điều khiển có khả năng đáp ứng.',
+          stmSolution: 'Phát triển firmware C với STM32 HAL, FSM và cooperative scheduling. Tích hợp UART, ADC, ngắt timer, chống dội nút nhấn và LED; debug bằng STM32CubeIDE và Proteus.',
+          labSource: 'Xem mã nguồn bài lab',
+          iotBadge: 'TinyML trên thiết bị',
+          iotProblem: 'Bài toán: cân bằng đọc cảm biến, truyền thông và suy luận trên vi điều khiển có tài nguyên hạn chế.',
+          iotSolution: 'Xây dựng hệ thống ESP32/YoloUNO bằng PlatformIO, kết hợp cảm biến, màn hình, MQTT, WebSocket telemetry, điều khiển từ xa và phát hiện bất thường bằng TinyML ngay trên thiết bị.',
+          platformRepo: 'Repository PlatformIO',
+          petriBadge: 'Phân tích hơn 1 triệu trạng thái',
+          petriProblem: 'Bài toán: việc liệt kê tường minh các trạng thái trở nên tốn kém khi mức độ đồng thời tăng.',
+          petriSolution: 'Hiện thực đọc PNML, phân tích reachability bằng BFS và BDD, kết hợp ILP để phát hiện deadlock và tìm marking tối ưu cho 1-safe Petri net.',
+          petriResult: 'Benchmark 20 tiến trình được ghi nhận: khoảng 121,96 giây với BFS so với 132,12 mili giây với BDD.',
+          sourceBenchmarks: 'Mã nguồn & benchmark',
+          nasaProblem: 'Bài toán: hỗ trợ khám phá dữ liệu tương tác và nhập thông tin khảo sát thực địa khi kết nối mạng hạn chế.',
+          nasaSolution: 'Đóng góp vào trang kể chuyện và dashboard HTML/CSS/JavaScript không cần bước build, có bản nháp cục bộ, IndexedDB, xuất CSV và cache app-shell bằng service worker.',
+          nasaNote: 'Giao diện song ngữ với bản xem trước SAR minh họa. Dữ liệu mô phỏng không phải quan trắc ngập đã được kiểm chứng.',
+          discussProject: 'Trao đổi về dự án',
+          privateRepo: 'Repository riêng tư',
+          skillsLabel: '03 / Công cụ & kỹ năng',
+          skillsTitle: 'Kết nối nhiều lớp công nghệ.',
+          skillsDescription: 'Những công cụ đã sử dụng trong môn học, phát triển trên board và các dự án.',
+          languages: 'Ngôn ngữ lập trình',
+          languagesDescription: 'Firmware, RTL và logic ứng dụng.',
+          hardware: 'Embedded & Hardware',
+          hardwareDescription: 'Giao tiếp phần cứng và hành vi có thể dự đoán.',
+          tools: 'Công cụ & quy trình',
+          toolsDescription: 'Build, mô phỏng, debug và cộng tác.',
+          experienceLabel: '04 / Kinh nghiệm & dấu mốc',
+          experienceTitle: 'Học từ quá trình hiện thực.',
+          experienceDescription: 'Dự án môn học, hoạt động cộng đồng kỹ thuật và định hướng phát triển trong Embedded Systems.',
+          fullResume: 'Xem hồ sơ đầy đủ',
+          coursework: 'Môn học liên quan: Embedded Systems, Vi xử lý, Kiến trúc máy tính, Hệ điều hành, Thiết kế logic số, Cấu trúc dữ liệu và Giải thuật.',
+          usacRole: 'Thành viên Ban Kỹ thuật',
+          usacDescription: 'Đóng góp vào các hoạt động phổ biến kiến thức thiên văn và sự kiện học tập khoa học.',
+          nasaDate: 'Tháng 11/2026',
+          nasaExperience: 'Tham gia cuộc thi theo nhóm về không gian và khoa học.',
+          certDate: 'Chứng chỉ / 2026–2030',
+          score: 'Điểm:',
+          contactLabel: '05 / Kết nối',
+          contactTitle: 'Cùng xây dựng một hệ thống thực tế?',
+          contactDescription: 'Tôi đang tìm vị trí Embedded Software Intern và sẵn sàng trao đổi về các cơ hội trong IoT, FPGA verification và Software Engineering.',
+          getInTouch: 'Gửi email',
+          backTop: 'Về đầu trang',
+          print: 'In / Lưu PDF',
+          closeResume: 'Đóng hồ sơ',
+          resumeSubtitle: 'Sinh viên Kỹ thuật Máy tính · Ứng viên Embedded Software Intern',
+          resumeProfile: 'Giới thiệu',
+          resumeProfileDescription: 'Sinh viên Kỹ thuật Máy tính tại HCMUT, đang tìm vị trí Embedded Software Intern. Có nền tảng C/C++, firmware STM32 và ESP32, giao tiếp ngoại vi và debug phần cứng–phần mềm. Có kinh nghiệm tích hợp cảm biến, phát triển trong điều kiện tài nguyên hạn chế và kiểm thử trên mô phỏng lẫn board thực tế.',
+          resumeEducation: 'Học vấn',
+          resumeProjects: 'Kinh nghiệm dự án',
+          resumeGcd: 'Các GCD core Verilog-2001 có tham số, giao thức handshake thống nhất và demo Arty Z7. Regression XSim và Icarus tự động có ca định hướng/ngẫu nhiên, kiểm tra bằng mô hình tham chiếu và watchdog timeout.',
+          resumeStm: 'Firmware C sử dụng STM32 HAL, FSM và cooperative scheduling. Cấu hình UART, ADC, ngắt timer, chống dội nút nhấn và LED; debug với STM32CubeIDE và Proteus.',
+          resumeIot: 'Tích hợp cảm biến và màn hình với MQTT, WebSocket telemetry, điều khiển từ xa và phát hiện bất thường bằng TinyML trên thiết bị trong PlatformIO.',
+          resumePetri: 'Đọc PNML, phân tích reachability bằng BFS/BDD và phân tích dựa trên ILP cho 1-safe Petri net. Benchmark 1.048.576 trạng thái ghi nhận BDD nhanh hơn BFS khoảng 900 lần trong ca kiểm thử lớn.',
+          resumeNn: 'Hiện thực pipeline phân loại dạng module bằng linked list và dynamic array tự xây dựng, lớp trừu tượng dataset/dataloader, các layer FC/ReLU/Softmax và tự động hóa bằng Makefile.',
+          resumeActivities: 'Hoạt động & chứng chỉ',
+          resumeNasa: 'NASA Space Apps Challenge 2026 — Thành viên tham gia.',
+          resumeUsac: 'Thành viên Ban Kỹ thuật USAC, 2023–Hiện tại — hoạt động phổ biến kiến thức thiên văn và học tập khoa học.',
+          spokenLanguages: 'Ngoại ngữ',
+          languageProficiency: 'Tiếng Việt: Bản ngữ · Tiếng Anh: Thành thạo',
+          lightTheme: 'Chuyển sang giao diện sáng',
+          darkTheme: 'Chuyển sang giao diện tối',
+          openMenu: 'Mở điều hướng',
+          closeMenu: 'Đóng điều hướng',
+          copied: 'Đã sao chép email. Rất mong được kết nối!',
+          copyFallback: 'Sao chép thủ công:',
+          filterAnnouncement: 'Số dự án đang hiển thị:',
+          languageChanged: 'Ngôn ngữ website: Tiếng Việt',
+          pageTitle: 'Phạm Gia Khiêm | Embedded Systems, IoT & FPGA',
+          pageDescription: 'Phạm Gia Khiêm — Sinh viên Kỹ thuật Máy tính tại HCMUT, ĐHQG TP.HCM. Firmware STM32, IoT ESP32, thiết kế FPGA bằng Verilog và hệ thống phần mềm.'
+        }
+      };
+
+      const $ = selector => document.querySelector(selector);
+      const $$ = selector => [...document.querySelectorAll(selector)];
+      const email = 'phamgiakhiem94@gmail.com';
+      const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let language = document.documentElement.lang === 'vi' ? 'vi' : 'en';
+      let currentFilter = 'all';
+      let toastTimer;
+      let lastResumeTrigger;
+      const cards = $$('#project-grid > article');
+
+      const t = key => translations[language][key] ?? translations.en[key] ?? key;
+
+      function persist(key, value) {
+        try { localStorage.setItem(key, value); } catch (_) {}
+      }
+
+      function syncTheme() {
+        const dark = document.documentElement.classList.contains('dark');
+        $('#theme-toggle').setAttribute('aria-label', t(dark ? 'lightTheme' : 'darkTheme'));
+        $('meta[name="theme-color"]').content = dark ? '#0B0F19' : '#f6f8fb';
+      }
+
+      function syncMenuLabel() {
+        const open = $('#menu-toggle').getAttribute('aria-expanded') === 'true';
+        $('#menu-toggle').setAttribute('aria-label', t(open ? 'closeMenu' : 'openMenu'));
+      }
+
+      function announceFilter() {
+        const visible = cards.filter(card => !card.hidden).length;
+        const key = { all: 'filterAll', embedded: 'filterEmbedded', software: 'filterSoftware' }[currentFilter];
+        $('#filter-status').textContent = `${t('filterAnnouncement')} ${visible}. ${t(key)}.`;
+      }
+
+      function setLanguage(next, announce = false) {
+        language = next === 'vi' ? 'vi' : 'en';
+        document.documentElement.lang = language;
+        $$('[data-i18n]').forEach(element => {
+          element.textContent = t(element.dataset.i18n);
+        });
+        $$('[data-i18n-aria]').forEach(element => {
+          element.setAttribute('aria-label', t(element.dataset.i18nAria));
+        });
+        $$('[data-lang]').forEach(button => {
+          button.setAttribute('aria-pressed', String(button.dataset.lang === language));
+        });
+        document.title = t('pageTitle');
+        $('meta[name="description"]').content = t('pageDescription');
+        $('meta[property="og:title"]').content = t('pageTitle');
+        $('meta[property="og:description"]').content = t('pageDescription');
+        syncTheme();
+        syncMenuLabel();
+        announceFilter();
+        if (announce) {
+          $('#language-status').textContent = t('languageChanged');
+          const toast = $('#toast');
+          toast.classList.remove('visible');
+          clearTimeout(toastTimer);
+        }
+      }
+
+      $$('[data-lang]').forEach(button => {
+        button.addEventListener('click', () => {
+          persist('gk-language', button.dataset.lang);
+          setLanguage(button.dataset.lang, true);
+        });
+      });
+      setLanguage(language);
+
+      $('#theme-toggle').addEventListener('click', () => {
+        const dark = document.documentElement.classList.toggle('dark');
+        persist('gk-theme', dark ? 'dark' : 'light');
+        syncTheme();
+      });
+
+      window.addEventListener('storage', event => {
+        if (event.key === 'gk-language') setLanguage(event.newValue);
+        if (event.key === 'gk-theme') {
+          document.documentElement.classList.toggle('dark', event.newValue !== 'light');
+          syncTheme();
+        }
+      });
+
+      function closeMenu() {
+        $('#mobile-menu').hidden = true;
+        $('#menu-toggle').setAttribute('aria-expanded', 'false');
+        syncMenuLabel();
+      }
+
+      $('#menu-toggle').addEventListener('click', () => {
+        const open = $('#menu-toggle').getAttribute('aria-expanded') === 'true';
+        $('#mobile-menu').hidden = open;
+        $('#menu-toggle').setAttribute('aria-expanded', String(!open));
+        syncMenuLabel();
+      });
+
+      $$('#mobile-menu a').forEach(link => link.addEventListener('click', closeMenu));
+      window.matchMedia('(min-width: 1024px)').addEventListener('change', event => {
+        if (event.matches) closeMenu();
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !$('#mobile-menu').hidden) {
+          closeMenu();
+          $('#menu-toggle').focus();
+        }
+      });
+
+      function notify(message) {
+        clearTimeout(toastTimer);
+        $('#toast').textContent = message;
+        $('#toast').classList.add('visible');
+        toastTimer = setTimeout(() => $('#toast').classList.remove('visible'), 3500);
+      }
+
+      async function copyEmail() {
+        let copied = false;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(email);
+            copied = true;
+          }
+        } catch (_) {}
+
+        if (!copied) {
+          const previousFocus = document.activeElement;
+          const field = document.createElement('textarea');
+          field.value = email;
+          field.setAttribute('readonly', '');
+          field.style.cssText = 'position:fixed;top:0;left:-9999px;font-size:16px;';
+          document.body.appendChild(field);
+          field.select();
+          try { copied = document.execCommand('copy'); } catch (_) {}
+          field.remove();
+          if (previousFocus instanceof HTMLElement) previousFocus.focus({ preventScroll: true });
+        }
+
+        notify(copied ? t('copied') : `${t('copyFallback')} ${email}`);
+      }
+
+      $$('[data-copy-email]').forEach(button => button.addEventListener('click', copyEmail));
+
+      $$('.filter').forEach(button => {
+        button.addEventListener('click', () => {
+          if (currentFilter === button.dataset.filter) return;
+          currentFilter = button.dataset.filter;
+          $$('.filter').forEach(item => {
+            item.setAttribute('aria-pressed', String(item === button));
+          });
+          cards.forEach(card => {
+            const visible = currentFilter === 'all' || card.dataset.category === currentFilter;
+            card.hidden = !visible;
+            card.classList.remove('pending', 'project-enter');
+            if (visible && !motion.matches) {
+              void card.offsetWidth;
+              card.classList.add('project-enter');
+            }
+          });
+          announceFilter();
+        });
+      });
+
+      if ('IntersectionObserver' in window && !motion.matches) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove('pending');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.05 });
+
+        $$('.reveal').forEach(element => {
+          element.classList.add('pending');
+          observer.observe(element);
+        });
+
+        motion.addEventListener('change', event => {
+          if (event.matches) {
+            $$('.reveal.pending').forEach(element => element.classList.remove('pending'));
+            observer.disconnect();
+          }
+        });
+      }
+
+      if ('IntersectionObserver' in window) {
+        const navObserver = new IntersectionObserver(entries => {
+          const active = entries.find(entry => entry.isIntersecting);
+          if (!active) return;
+          $$('.nav-link').forEach(link => {
+            if (link.getAttribute('href') === '#' + active.target.id) {
+              link.setAttribute('aria-current', 'location');
+            } else {
+              link.removeAttribute('aria-current');
+            }
+          });
+        }, { rootMargin: '-12% 0px -65% 0px', threshold: 0 });
+        $$('main > section[id]').forEach(section => navObserver.observe(section));
+      }
+
+      const resume = $('#resume');
+      $$('[data-open-resume]').forEach(button => {
+        button.addEventListener('click', () => {
+          lastResumeTrigger = button;
+          closeMenu();
+          resume.showModal();
+          document.body.style.overflow = 'hidden';
+          $('#close-resume').focus();
+        });
+      });
+      $('#close-resume').addEventListener('click', () => resume.close());
+      resume.addEventListener('close', () => {
+        document.body.style.overflow = '';
+        lastResumeTrigger?.focus({ preventScroll: true });
+      });
+      resume.addEventListener('click', event => {
+        const rect = resume.getBoundingClientRect();
+        if (event.target === resume &&
+            (event.clientX < rect.left || event.clientX > rect.right ||
+             event.clientY < rect.top || event.clientY > rect.bottom)) resume.close();
+      });
+      $('#print-resume').addEventListener('click', () => window.print());
+
+      $('#year').textContent = new Date().getFullYear();
+
+      function initializeIcons() {
+        if (window.lucide) {
+          window.lucide.createIcons({ attrs: { 'stroke-width': 1.65 } });
+        }
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initializeIcons, { once: true });
+      } else {
+        initializeIcons();
+      }
+    })();
+  </script>
+</body>
+</html>

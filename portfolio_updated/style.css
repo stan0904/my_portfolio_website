@@ -1,0 +1,63 @@
+
+
+/* Header branding: cat image beside Gia Khiêm. */
+header .header-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+
+header .header-cat {
+  display: block;
+  flex-shrink: 0;
+  width: 52px;
+  height: 38px;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid var(--line, #293549);
+  border-radius: 10px;
+}
+
+header .header-name {
+  display: inline;
+  color: var(--text, #edf3fc);
+  font-family: var(--font-ui, "Inter", sans-serif);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+@media (max-width: 479.98px) {
+  header .header-brand {
+    gap: 6px;
+  }
+
+  header .header-cat {
+    width: 40px;
+    height: 30px;
+    border-radius: 8px;
+  }
+
+  header .header-name {
+    display: inline;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 374.98px) {
+  header nav > div:first-child {
+    height: auto;
+    min-height: 68px;
+    flex-wrap: wrap;
+    padding-block: 10px;
+    row-gap: 8px;
+  }
+
+  header .nav-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
